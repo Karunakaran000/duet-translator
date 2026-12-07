@@ -1,0 +1,29 @@
+[Unit]
+Description=Duet speech translator
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=duet
+Group=duet
+WorkingDirectory=/opt/duet
+EnvironmentFile=/etc/duet/duet.env
+ExecStart=/usr/bin/node /opt/duet/server.js
+Restart=always
+RestartSec=3
+
+# Hardening: the app only needs to read its own files and talk to the network.
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+CapabilityBoundingSet=
+MemoryMax=400M
+
+[Install]
+WantedBy=multi-user.target

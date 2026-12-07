@@ -1,0 +1,7 @@
+# Caddy gets and renews the HTTPS certificate for you automatically.
+# ec2-setup.sh replaces __DOMAIN__ with your domain name.
+__DOMAIN__ {
+	encode zstd gzip
+	reverse_proxy 127.0.0.1:3000
+	header Strict-Transport-Security "max-age=31536000"
+}
