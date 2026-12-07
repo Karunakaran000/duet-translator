@@ -479,55 +479,6 @@ not explicitly granted.
 A license will be added when the project owner decides how
 the source code may be used.
 
----------------------------------------------------------------------------
+-----------------------------------------------------------------------------------------
 
-# Duet: free live speech translator
 
-Speak in one language, read and hear it in another. English, Tamil and 14 more languages.
-
-**Hosting steps for Vercel, your own computer and AWS EC2: see [docs/DEPLOY.md](docs/DEPLOY.md).**
-
-## Quick start
-
-bash
-cd duet-translator
-npm test        # 20 tests, no internet needed
-npm run dev     # http://localhost:3000   (health check: /api/health)
-
-## Features
-
-- Live speech recognition, side-by-side original and translation, spoken translation
-- **Face-to-face mode** (two buttons, one per speaker) and **continuous conversation** mode
-- Saved phrases, full-screen "Show large" text, copy, transcript download
-- Light and dark theme, text size, speech speed, voice choice
-- Installable as an app, opens offline, keeps the screen awake while listening
-- Optional history on the device (off by default) with one-tap delete
-
-## How it stays free and reliable
-
-- Translation tries your services **in order and fails over automatically**: Gemini (free key, optional) then MyMemory (free, no key). Claude can be added as a paid option.
-- A service that keeps failing is paused briefly so users aren't kept waiting. Temporary errors are retried once.
-- Repeated sentences are answered from a cache, which saves free quota.
-- Daily limits per visitor and per site protect your free quotas from abuse.
-
-## Security
-
-- API keys exist only in server environment variables, never in `public/` (a test checks this).
-- Same-origin only, JSON only, size limits, input cleaning, per-minute rate limit, daily budgets.
-- Strict Content-Security-Policy and related headers, identical on Vercel and on your own server (a test checks this).
-- Prompt-injection guard for AI translators. Logs never contain what people said.
-- Zero dependencies, so nothing to patch in `node_modules`.
-
-## Settings (all optional)
-
-See `.env.example`. With no settings at all, the free MyMemory service is used.
-
-## Project layout
-
-public/    the website (index.html, app.js, styles.css, service worker, icons)
-api/       Vercel functions: translate.js, health.js
-lib/       shared backend: providers with failover, limits, security headers
-server.js  local and EC2 server
-deploy/    EC2 setup script, systemd service, Caddy HTTPS config
-tests/     automated tests
-docs/      DEPLOY.md
